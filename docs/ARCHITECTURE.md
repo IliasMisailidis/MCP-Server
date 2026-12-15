@@ -1,47 +1,76 @@
 # Project 001 Architecture
 
+## Current and planned components
+
 ```mermaid
 flowchart LR
-    U[User]
+    U[Student] -->|Browser chat| W
 
-    subgraph LAB["Project 001 services"]
-        direction LR
-        OW["Open WebUI<br/>:3001"]
-        AG["AI Agent"]
-        MC["MCP Client"]
-        FM["FastMCP Server<br/>:8001 · internal"]
-        FA["FastAPI Weather Service<br/>:9001 · internal"]
-        OW -->|Chat| AG
-        AG -->|Tool call| MC
-        MC -->|MCP Streamable HTTP| FM
-        FM -->|GET /weather?location=...| FA
+    subgraph deployed["Deployed and validated"]
+        W["Open WebUI<br/>v0.14.0-slim · port 3001<br/>Authentication on<br/>Sign-ups and API keys off"]
+        O["Shared Ollama<br/>0.40.22 · port 11434<br/>qwen3:4b"]
+        V[("Project 001<br/>persistent volume")]
+        W <-->|Local inference| O
+        W -->|Chat and settings| V
     end
 
-    OL["Shared Ollama<br/>:11434"]
-    OM["Open-Meteo APIs<br/>Geocoding + current weather"]
+    subgraph planned["Weather integration — not deployed"]
+        A[AI Agent]
+        C[MCP Client]
+        M["FastMCP Server<br/>port 8001 · internal"]
+        F["FastAPI Weather Service<br/>port 9001 · internal"]
+        X["Open-Meteo<br/>Geocoding + current weather"]
+        A --> C
+        C -->|Streamable HTTP| M
+        M -->|GET /weather?location=...| F
+        F -->|HTTPS| X
+    end
 
-    U -->|Browser| OW
-    AG <-->|LLM inference| OL
-    FA -->|HTTPS requests| OM
-    OM -->|Location and weather data| FA
+    W -.->|Future weather request| A
 ```
 
-## Request flow
+![Project 001 architecture](../projects/project-001-weather-agent/docs/diagrams/project-001-architecture.svg)
 
-1. The user asks for current weather in Open WebUI.
-2. The AI Agent uses the shared Ollama model and selects
+The SVG and PNG exports are in the
+[Project 001 diagram folder](../projects/project-001-weather-agent/docs/diagrams/).
+The diagram distinguishes the deployed local-chat baseline from the planned
+weather path.
+
+## Deployed request flow
+
+1. A student opens the authenticated Open WebUI interface.
+2. Open WebUI sends chat inference requests to the shared local Ollama service.
+3. Ollama runs the `qwen3:4b` model and returns the response.
+4. Open WebUI stores application data in the dedicated Project 001 volume.
+
+The Open WebUI container is healthy, its volume is persistent, and
+Open-WebUI-to-Ollama connectivity and English/Greek chat tests passed. New
+sign-ups and API-key creation are disabled after the administrator was created
+manually.
+
+## Planned weather request flow
+
+1. The AI Agent will select the single MCP tool
    `get_weather(location: str)`.
-3. The MCP Client calls FastMCP over Streamable HTTP on internal port `8001`.
-4. FastMCP calls `GET /weather?location=...` on the FastAPI service at internal
-   port `9001`.
-5. FastAPI resolves the location with Open-Meteo Geocoding, then requests
-   current conditions from the Open-Meteo Weather API.
-6. The result returns through FastAPI, FastMCP, the MCP Client, and the AI
-   Agent to the user.
+2. The MCP Client will call FastMCP using Streamable HTTP on internal port
+   `8001`.
+3. FastMCP will call `GET /weather?location=...` on the FastAPI service at
+   internal port `9001`.
+4. FastAPI will resolve the location with Open-Meteo Geocoding, request current
+   conditions, and return the result through the agent.
 
-Open WebUI uses port `3001`. Only the intended user interface is user-facing;
-the MCP and FastAPI ports stay internal. Ollama uses port `11434` and must not
-be exposed publicly.
+FastAPI, FastMCP, the MCP Client configuration, and live Open-Meteo requests
+are not implemented or deployed yet.
 
-The SVG and PNG exports of this diagram are embedded in the
-[Project 001 guide](../projects/project-001-weather-agent/README.md).
+## Ports and trust boundaries
+
+| Component | Port | State and access |
+|---|---:|---|
+| Project 001 Open WebUI | 3001 | Deployed; management interface only |
+| Shared Ollama | 11434 | Deployed; restricted management connectivity |
+| Project 001 FastMCP | 8001 | Planned; internal only |
+| Project 001 FastAPI | 9001 | Planned; internal only |
+
+Do not publish the MCP, FastAPI, or Ollama ports to the public internet. Keep
+actual addresses, firewall configuration, and host-specific details out of
+this public repository.

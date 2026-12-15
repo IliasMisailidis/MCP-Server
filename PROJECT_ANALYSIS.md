@@ -2,83 +2,60 @@
 
 ## Purpose
 
-Project 001 is a classroom-friendly AI agent that answers current-weather
-questions for a supported location. It demonstrates how an LLM uses an MCP tool
-and a small API service to retrieve live data instead of guessing.
-
-The only MCP tool is:
+Project 001 teaches how an LLM can use a small MCP tool and API service to
+retrieve current weather rather than guess. The only planned MCP tool is:
 
 ```text
 get_weather(location: str)
 ```
 
-## Approved architecture
+## Current deployment
 
-```mermaid
-flowchart LR
-    U[User] --> OW[Open WebUI]
-    OW --> AG[AI Agent]
-    AG --> MC[MCP Client]
-    MC --> FM[FastMCP Server]
-    FM --> FA[FastAPI Weather Service]
-    FA --> OM[Open-Meteo Geocoding and Weather APIs]
-    AG <--> OL[Shared Ollama]
-```
+Open WebUI `v0.14.0-slim` is deployed, healthy, connected to shared Ollama
+`0.40.22`, and backed by a dedicated persistent volume. The local model
+`qwen3:4b` passed English and Greek inference through Open WebUI. The first
+administrator was created manually; new sign-ups and API-key creation are
+disabled.
 
-The request begins in Open WebUI. The agent uses shared Ollama for reasoning,
-then asks its MCP client to call FastMCP. FastMCP delegates the weather lookup
-to FastAPI, which resolves the location and fetches current conditions from
-Open-Meteo. The result returns to the user through the agent.
+The native tool-call test used synthetic data. It did not query Open-Meteo.
+One early model response was incorrect; subsequent tests passed, and the exact
+cause of that initial response was not established.
 
-See the detailed [architecture](docs/ARCHITECTURE.md) and
-[diagram](projects/project-001-weather-agent/docs/diagrams/project-001-architecture.svg).
+## Architecture and responsibilities
 
-## Component responsibilities
+See the deployed-versus-planned
+[architecture diagram](projects/project-001-weather-agent/docs/diagrams/project-001-architecture.svg).
 
-| Component | Responsibility |
-|---|---|
-| Open WebUI | User-facing chat interface |
-| AI Agent and MCP Client | Interpret the question and call the weather tool |
-| Ollama | Provide shared local LLM inference |
-| FastMCP Server | Expose only `get_weather(location: str)` over MCP |
-| FastAPI Weather Service | Resolve input and request current weather |
-| Open-Meteo | Provide geocoding results and current weather data |
+| Component | Responsibility | State |
+|---|---|---|
+| Open WebUI | Authenticated browser chat and persistent application state | Deployed |
+| Ollama and `qwen3:4b` | Shared local LLM inference | Validated |
+| AI Agent and MCP Client | Select and call the weather tool | Planned |
+| FastMCP Server | Expose only `get_weather(location: str)` | Planned |
+| FastAPI Weather Service | Resolve location and return current conditions | Planned |
+| Open-Meteo | Geocoding and current weather data | Planned integration |
 
-Project 001 uses ports `3001` (Open WebUI), `8001` (internal FastMCP), `9001`
-(internal FastAPI), and `11434` (shared Ollama). See the
+## Request paths
+
+The validated path is browser → Open WebUI → Ollama → Open WebUI. The planned
+weather path adds an agent and MCP Client, then FastMCP on internal port `8001`,
+FastAPI on internal port `9001`, and the Open-Meteo Geocoding and Weather APIs.
+
+Project 001 uses port `3001` for the management-only WebUI and shared port
+`11434` for restricted Ollama access. See the
 [port registry](docs/PORT-REGISTRY.md).
 
-## Scope and behavior
+## Scope and next work
 
-- Retrieve current conditions only; forecasts and unrelated features are out
-  of scope.
-- Reject empty or invalid locations clearly.
-- Do not silently select among ambiguous locations; return a clear outcome for
-  the agent to present.
-- Preserve provider units and the time context available with the response.
-- Report upstream failures honestly instead of inventing weather.
+- Implement current conditions only; forecasts and unrelated features are
+  out of scope.
+- Return clear outcomes for invalid or ambiguous locations; do not silently
+  select a city or invent weather.
+- Implement `GET /weather?location=...` and exactly one MCP tool.
+- Keep FastMCP and FastAPI internal; add no RAG, business database, or
+  multi-agent orchestration.
+- Validate live Open-Meteo calls and the complete request path after
+  implementation.
 
-## Verified software baseline
-
-- Ubuntu Server `26.04.1` LTS.
-- Docker Engine `29.10.2` and Docker Compose `5.8.1`; `hello-world` passed.
-- Ollama `0.40.22` and downloaded local model `qwen3:4b`.
-- English and Greek inference, GPU inference, and native tool calling passed.
-
-The tool-call test used a local synthetic function, not the Open-Meteo service.
-Generic Docker installation commands are in the
-[Docker setup guide](docs/DOCKER-SETUP.md).
-
-## Current status
-
-The operating-system, container-runtime, and local-model baseline is validated.
-Open WebUI, FastMCP, FastAPI, the weather-agent implementation, and live
-Open-Meteo integration have not yet been deployed or tested end to end.
-
-## Next steps
-
-1. Implement the FastAPI route `GET /weather?location=...`.
-2. Implement the sole MCP tool in `mcp_server.py`.
-3. Configure Open WebUI to use the MCP server and shared Ollama.
-4. Test valid, invalid, and ambiguous locations plus upstream failures.
-5. Add a minimal Compose setup and verify an end-to-end live weather request.
+The operating system, container runtime, local model, and Open WebUI baseline
+are validated. FastAPI, FastMCP, and live weather integration remain pending.

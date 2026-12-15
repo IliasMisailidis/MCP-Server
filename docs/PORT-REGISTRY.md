@@ -2,10 +2,10 @@
 
 | Service | Port | Intended access |
 |---|---:|---|
-| Project 001 Open WebUI | 3001 | User-facing interface |
-| Project 001 FastMCP Server | 8001 | Internal service only |
-| Project 001 FastAPI Weather Service | 9001 | Internal service only |
-| Shared Ollama | 11434 | Private service endpoint; never public |
+| Project 001 Open WebUI | 3001 | Deployed; management interface only |
+| Project 001 FastMCP Server | 8001 | Planned; internal service only |
+| Project 001 FastAPI Weather Service | 9001 | Planned; internal service only |
+| Shared Ollama | 11434 | Deployed; restricted management connectivity, never public |
 
 ## Future project ranges
 

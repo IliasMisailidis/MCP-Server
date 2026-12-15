@@ -1,43 +1,85 @@
 # Project 001 — MCP Weather Agent
 
-An educational AI agent that answers current-weather questions for supported
-locations. The MCP server will expose exactly one tool:
+An educational AI agent that will answer current-weather questions for
+supported locations. Its only MCP tool will be
 `get_weather(location: str)`.
+
+## Current status
+
+Open WebUI `v0.14.0-slim` is deployed and healthy, connected to the shared
+Ollama service, and backed by a dedicated persistent volume. Local
+authentication is enabled. The first administrator was created manually;
+new-user sign-ups and API-key creation are disabled.
+
+The weather service is the next implementation phase. FastAPI, FastMCP, MCP
+connection configuration, and live Open-Meteo requests are not deployed.
 
 ## Architecture
 
-![Project 001 architecture](docs/diagrams/project-001-architecture.svg)
+![Deployed and planned Project 001 architecture](docs/diagrams/project-001-architecture.svg)
 
-The agent uses shared Ollama for inference. The user interface, MCP server, and
-weather API are separate project services. Ports and request flow are described
-in the [architecture guide](../../docs/ARCHITECTURE.md).
+The diagram distinguishes the deployed chat-and-inference path from the
+planned weather integration. See the full
+[architecture guide](../../docs/ARCHITECTURE.md).
 
-## Request flow
+## Request flows
 
-1. Open WebUI receives a weather question.
-2. The AI Agent selects `get_weather(location: str)` through the MCP Client.
-3. FastMCP calls the internal FastAPI endpoint:
+**Validated today**
+
+1. A student opens the authenticated Open WebUI interface.
+2. Open WebUI sends a local inference request to Ollama using `qwen3:4b`.
+3. Ollama returns the response; Open WebUI stores application state in its
+   dedicated volume.
+
+English and Greek chat through Open WebUI passed. A native tool-call test also
+passed using synthetic data; it did not call a live weather provider.
+
+**Planned weather flow**
+
+1. The AI Agent selects `get_weather(location: str)` through the MCP Client.
+2. FastMCP calls the internal FastAPI endpoint:
    `GET /weather?location=Athens`.
-4. FastAPI uses Open-Meteo Geocoding and Weather APIs and returns current
-   conditions through the agent.
+3. FastAPI resolves the location using Open-Meteo Geocoding, requests current
+   conditions, and returns the result through the agent.
 
-## Planned project structure
+## Project files
 
 ```text
 project-001-weather-agent/
-├── mcp_server.py   # FastMCP tool: get_weather(location: str)
-├── weather_api.py  # FastAPI route: GET /weather?location=...
+├── compose.yaml
+├── .env.example
 ├── README.md
-└── docs/diagrams/
-    ├── project-001-architecture.svg
-    └── project-001-architecture.png
+└── docs/
+    ├── diagrams/
+    │   ├── project-001-architecture.svg
+    │   └── project-001-architecture.png
+    └── student-guide/
+        ├── 01-project-introduction.md
+        ├── 02-ubuntu-docker-setup.md
+        ├── 03-ollama-local-llm-setup.md
+        ├── 04-open-webui-setup.md
+        └── 05-troubleshooting-and-validation.md
 ```
 
-The shared runtime has been tested: Ubuntu Server `26.04.1`, Docker Engine
-`29.10.2`, Docker Compose `5.8.1`, Ollama `0.40.22`, and downloaded model
-`qwen3:4b`. The model passed English/Greek inference, GPU inference, and a
-native tool-call test. The test function returned synthetic data, not live
-weather.
+The future weather implementation will add `mcp_server.py` and
+`weather_api.py`. They are intentionally not present yet.
 
-Open WebUI, FastMCP, FastAPI, and weather-agent implementation and deployment
-remain pending. See the [generic Docker setup](../../docs/DOCKER-SETUP.md).
+## Ports and security
+
+- Open WebUI: `3001`, bound to the management interface.
+- Shared Ollama: `11434`, restricted management connectivity.
+- Future FastMCP: `8001`, internal only.
+- Future FastAPI: `9001`, internal only.
+
+After creating the first administrator, keep sign-ups disabled and API-key
+creation disabled in Open WebUI's authentication settings. The Compose
+configuration uses secure defaults for new deployments. Never commit a real
+`.env` file or actual network values.
+
+## Student guides
+
+- [Project introduction](docs/student-guide/01-project-introduction.md)
+- [Ubuntu and Docker setup](docs/student-guide/02-ubuntu-docker-setup.md)
+- [Ollama local LLM setup](docs/student-guide/03-ollama-local-llm-setup.md)
+- [Open WebUI setup](docs/student-guide/04-open-webui-setup.md)
+- [Troubleshooting and validation](docs/student-guide/05-troubleshooting-and-validation.md)

@@ -1,0 +1,19 @@
+services:
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:v0.14.0-slim
+    container_name: project-001-open-webui
+    restart: unless-stopped
+    ports:
+      - "${WEBUI_BIND_IP:?Set WEBUI_BIND_IP in the local .env}:3001:8080"
+    environment:
+      OLLAMA_BASE_URL: "${OLLAMA_BASE_URL:?Set OLLAMA_BASE_URL in the local .env}"
+      WEBUI_AUTH: "true"
+      ENABLE_SIGNUP: "${ENABLE_SIGNUP:-false}"
+      ENABLE_API_KEYS: "false"
+      WEBUI_SECRET_KEY: "${WEBUI_SECRET_KEY:?Generate WEBUI_SECRET_KEY in the local .env}"
+    volumes:
+      - project-001-open-webui-data:/app/backend/data
+
+volumes:
+  project-001-open-webui-data:
+    name: project-001-open-webui-data

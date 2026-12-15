@@ -14,6 +14,12 @@
 
 - Keep FastMCP and FastAPI internal; expose only the intended Open WebUI port.
 - Keep the shared Ollama endpoint private and never publish it publicly.
+- Bind Open WebUI to the management interface and keep authentication enabled.
+- After manual creation of the first administrator, disable new user sign-ups
+  and API-key creation. Verify the saved values in Open WebUI's admin
+  authentication settings.
+- Use a unique `WEBUI_SECRET_KEY` from a local `.env` file; persist it across
+  container recreation and never commit it.
 - Use least-privilege service identities and avoid logging credentials or full
   prompts.
 - Pin container images and Python dependencies before deployment.

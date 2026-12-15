@@ -1,9 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="760" viewBox="0 0 1600 760" role="img" aria-labelledby="title description">
-  <title id="title">Project 001 MCP Weather Agent Architecture</title>
-  <desc id="description">A user request flows through Open WebUI, an AI agent, MCP client, FastMCP server, FastAPI weather service, and Open-Meteo. The agent uses shared Ollama for inference.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title description">
+  <title id="title">Project 001 deployed and planned architecture</title>
+  <desc id="description">The deployed baseline connects a student browser to authenticated Open WebUI, shared Ollama with qwen3:4b, and a dedicated persistent volume. A dashed lower flow shows the planned AI Agent, MCP Client, FastMCP, FastAPI, and Open-Meteo weather integration.</desc>
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
       <path d="M0 0 L10 5 L0 10 Z" fill="#51627a"/>
+    </marker>
+    <marker id="arrow-start" markerWidth="10" markerHeight="10" refX="2" refY="5" orient="auto">
+      <path d="M10 0 L0 5 L10 10 Z" fill="#51627a"/>
     </marker>
     <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
       <path d="M0 0 L10 5 L0 10 Z" fill="#18856b"/>
@@ -12,76 +15,94 @@
       text { font-family: "Segoe UI", Arial, sans-serif; }
       .title { fill: #14213d; font-size: 32px; font-weight: 700; }
       .subtitle { fill: #5a6880; font-size: 18px; }
-      .group-label { fill: #48617e; font-size: 15px; font-weight: 700; letter-spacing: 1px; }
-      .card-title { fill: #14213d; font-size: 18px; font-weight: 700; text-anchor: middle; }
+      .group-label { fill: #35566d; font-size: 15px; font-weight: 700; letter-spacing: 1px; }
+      .future-label { fill: #6b5b87; font-size: 15px; font-weight: 700; letter-spacing: 1px; }
+      .card-title { fill: #14213d; font-size: 19px; font-weight: 700; text-anchor: middle; }
       .card-detail { fill: #53627a; font-size: 14px; text-anchor: middle; }
-      .edge-label { fill: #53627a; font-size: 12px; font-weight: 600; text-anchor: middle; }
+      .edge-label { fill: #53627a; font-size: 13px; font-weight: 600; text-anchor: middle; }
+      .future-edge-label { fill: #6b5b87; font-size: 13px; font-weight: 600; text-anchor: middle; }
       .flow { fill: none; stroke: #51627a; stroke-width: 2.5; marker-end: url(#arrow); }
-      .return { fill: none; stroke: #18856b; stroke-width: 2.5; marker-end: url(#arrow-green); }
+      .future-flow { fill: none; stroke: #8065a6; stroke-width: 2.5; stroke-dasharray: 8 7; marker-end: url(#arrow); }
+      .response { fill: none; stroke: #18856b; stroke-width: 2.5; marker-end: url(#arrow-green); }
     </style>
   </defs>
-  <rect width="1600" height="760" fill="#f5f7fb"/>
-  <text class="title" x="48" y="66">PROJECT 001 · MCP WEATHER AGENT</text>
-  <text class="subtitle" x="48" y="101">A simple, modular request path for current weather</text>
+  <rect width="1600" height="900" fill="#f5f7fb"/>
+  <text class="title" x="60" y="62">PROJECT 001 · MCP WEATHER AGENT</text>
+  <text class="subtitle" x="60" y="98">Validated local chat today; weather-tool integration is the next phase</text>
 
-  <rect x="232" y="218" width="1094" height="238" rx="22" fill="#ffffff" stroke="#b9c9dc" stroke-width="2" stroke-dasharray="8 7"/>
-  <text class="group-label" x="256" y="246">PROJECT 001 SERVICES</text>
+  <rect x="60" y="145" width="1480" height="355" rx="22" fill="#ffffff" stroke="#73b9a6" stroke-width="2"/>
+  <text class="group-label" x="86" y="180">DEPLOYED AND VALIDATED</text>
 
   <g>
-    <rect x="40" y="286" width="160" height="138" rx="16" fill="#eaf2ff" stroke="#83a9e5" stroke-width="2"/>
-    <text class="card-title" x="120" y="342">User</text>
-    <text class="card-detail" x="120" y="370">Weather question</text>
+    <rect x="90" y="245" width="190" height="120" rx="16" fill="#eaf2ff" stroke="#83a9e5" stroke-width="2"/>
+    <text class="card-title" x="185" y="292">Student</text>
+    <text class="card-detail" x="185" y="321">Browser chat</text>
   </g>
   <g>
-    <rect x="250" y="286" width="180" height="138" rx="16" fill="#eaf2ff" stroke="#83a9e5" stroke-width="2"/>
-    <text class="card-title" x="340" y="342">Open WebUI</text>
-    <text class="card-detail" x="340" y="370">Port 3001</text>
+    <rect x="390" y="225" width="300" height="150" rx="16" fill="#e6f6f1" stroke="#55a68f" stroke-width="2"/>
+    <text class="card-title" x="540" y="270">Open WebUI</text>
+    <text class="card-detail" x="540" y="300">v0.14.0-slim · port 3001</text>
+    <text class="card-detail" x="540" y="325">Authentication enabled</text>
+    <text class="card-detail" x="540" y="349">Sign-ups and API keys disabled</text>
   </g>
   <g>
-    <rect x="475" y="286" width="170" height="138" rx="16" fill="#f1ecff" stroke="#a795df" stroke-width="2"/>
-    <text class="card-title" x="560" y="342">AI Agent</text>
-    <text class="card-detail" x="560" y="370">Selects weather tool</text>
+    <rect x="800" y="225" width="300" height="150" rx="16" fill="#eaf2ff" stroke="#83a9e5" stroke-width="2"/>
+    <text class="card-title" x="950" y="270">Shared Ollama</text>
+    <text class="card-detail" x="950" y="300">Version 0.40.22 · port 11434</text>
+    <text class="card-detail" x="950" y="326">qwen3:4b · local inference</text>
   </g>
   <g>
-    <rect x="690" y="286" width="170" height="138" rx="16" fill="#f1ecff" stroke="#a795df" stroke-width="2"/>
-    <text class="card-title" x="775" y="342">MCP Client</text>
-    <text class="card-detail" x="775" y="370">Calls the tool</text>
-  </g>
-  <g>
-    <rect x="905" y="286" width="180" height="138" rx="16" fill="#e6f6f1" stroke="#73b9a6" stroke-width="2"/>
-    <text class="card-title" x="995" y="342">FastMCP</text>
-    <text class="card-detail" x="995" y="370">Port 8001 · internal</text>
-  </g>
-  <g>
-    <rect x="1130" y="286" width="180" height="138" rx="16" fill="#e6f6f1" stroke="#73b9a6" stroke-width="2"/>
-    <text class="card-title" x="1220" y="342">FastAPI</text>
-    <text class="card-detail" x="1220" y="370">Port 9001 · internal</text>
-  </g>
-  <g>
-    <rect x="1355" y="286" width="205" height="138" rx="16" fill="#fff3df" stroke="#e1b45e" stroke-width="2"/>
-    <text class="card-title" x="1457" y="342">Open-Meteo</text>
-    <text class="card-detail" x="1457" y="370">Geocoding + weather</text>
+    <rect x="1200" y="245" width="270" height="120" rx="16" fill="#eef2f6" stroke="#91a2b8" stroke-width="2"/>
+    <text class="card-title" x="1335" y="292">Project 001 volume</text>
+    <text class="card-detail" x="1335" y="321">Persistent WebUI data</text>
   </g>
 
-  <path class="flow" d="M200 355 H242"/>
-  <text class="edge-label" x="221" y="272">question</text>
-  <path class="flow" d="M430 355 H467"/>
-  <text class="edge-label" x="448" y="272">prompt</text>
-  <path class="flow" d="M645 355 H682"/>
-  <text class="edge-label" x="663" y="272">tool</text>
-  <path class="flow" d="M860 355 H897"/>
-  <text class="edge-label" x="878" y="272">MCP</text>
-  <path class="flow" d="M1085 355 H1122"/>
-  <text class="edge-label" x="1103" y="272">HTTP</text>
-  <path class="flow" d="M1310 355 H1347"/>
-  <text class="edge-label" x="1328" y="272">API</text>
+  <path class="flow" d="M280 305 H382"/>
+  <text class="edge-label" x="331" y="284">Management access</text>
+  <path d="M698 300 H792" fill="none" stroke="#51627a" stroke-width="2.5" marker-start="url(#arrow-start)" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="745" y="278">Local chat inference</text>
+  <path class="flow" d="M540 380 V435 H1188 V365"/>
+  <text class="edge-label" x="860" y="427">Saved chats and settings</text>
 
-  <path class="return" d="M1457 424 V482 H120 V432"/>
-  <text x="788" y="474" fill="#18856b" font-size="14" font-weight="600" text-anchor="middle">Weather response returns to the user</text>
+  <rect x="60" y="545" width="1480" height="295" rx="22" fill="#fbf9ff" stroke="#b4a5cf" stroke-width="2" stroke-dasharray="9 7"/>
+  <text class="future-label" x="86" y="580">PLANNED WEATHER INTEGRATION · NOT DEPLOYED</text>
 
-  <rect x="650" y="570" width="290" height="104" rx="16" fill="#e9eef5" stroke="#8fa0b5" stroke-width="2"/>
-  <text class="card-title" x="795" y="614">Shared Ollama</text>
-  <text class="card-detail" x="795" y="642">Port 11434 · LLM inference</text>
-  <path d="M795 570 V535 H560 V432" fill="none" stroke="#8065bf" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
-  <text x="676" y="526" fill="#6b55a6" font-size="13" font-weight="600">LLM request</text>
+  <g>
+    <rect x="90" y="645" width="190" height="110" rx="16" fill="#f1ecff" stroke="#a795df" stroke-width="2" stroke-dasharray="6 5"/>
+    <text class="card-title" x="185" y="687">AI Agent</text>
+    <text class="card-detail" x="185" y="716">Selects one weather tool</text>
+  </g>
+  <g>
+    <rect x="360" y="645" width="200" height="110" rx="16" fill="#f1ecff" stroke="#a795df" stroke-width="2" stroke-dasharray="6 5"/>
+    <text class="card-title" x="460" y="687">MCP Client</text>
+    <text class="card-detail" x="460" y="716">Calls the tool</text>
+  </g>
+  <g>
+    <rect x="640" y="645" width="220" height="110" rx="16" fill="#e6f6f1" stroke="#73b9a6" stroke-width="2" stroke-dasharray="6 5"/>
+    <text class="card-title" x="750" y="687">FastMCP</text>
+    <text class="card-detail" x="750" y="716">Port 8001 · internal</text>
+  </g>
+  <g>
+    <rect x="940" y="645" width="220" height="110" rx="16" fill="#e6f6f1" stroke="#73b9a6" stroke-width="2" stroke-dasharray="6 5"/>
+    <text class="card-title" x="1050" y="687">FastAPI</text>
+    <text class="card-detail" x="1050" y="716">Port 9001 · internal</text>
+  </g>
+  <g>
+    <rect x="1240" y="645" width="240" height="110" rx="16" fill="#fff3df" stroke="#e1b45e" stroke-width="2" stroke-dasharray="6 5"/>
+    <text class="card-title" x="1360" y="687">Open-Meteo</text>
+    <text class="card-detail" x="1360" y="716">Geocoding + current weather</text>
+  </g>
+
+  <path class="future-flow" d="M610 375 V610 H185 V637"/>
+  <text class="future-edge-label" x="420" y="604">Future weather request</text>
+  <path class="future-flow" d="M280 700 H352"/>
+  <text class="future-edge-label" x="316" y="680">Tool call</text>
+  <path class="future-flow" d="M560 700 H632"/>
+  <text class="future-edge-label" x="596" y="680">Streamable HTTP</text>
+  <path class="future-flow" d="M860 700 H932"/>
+  <text class="future-edge-label" x="896" y="680">GET /weather</text>
+  <path class="future-flow" d="M1160 700 H1232"/>
+  <text class="future-edge-label" x="1196" y="680">HTTPS API</text>
+  <path class="response" d="M1360 755 V820 H185 V763"/>
+  <text x="770" y="798" fill="#18856b" font-size="14" font-weight="600" text-anchor="middle">get_weather(location: str) result returns through the agent to the student</text>
 </svg>
