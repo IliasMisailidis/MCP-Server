@@ -82,6 +82,24 @@ forecast or current-condition data.
 The provider, protocol transport, agent framework, and hosting environment are
 not specified in the current repository or project description.
 
+## Recommended MVP feature scope
+
+The following is a suggested first version, not a description of features
+already implemented:
+
+- Look up current conditions for a user-provided location.
+- Support a short forecast when the selected weather provider offers one.
+- Understand common natural-language requests, such as asking for temperature
+  or whether rain is expected.
+- Clarify ambiguous locations rather than silently selecting the wrong place.
+- Present the resolved location, time context, condition, and measurement units
+  when the provider supplies them.
+- Explain when a location cannot be found or weather data cannot be retrieved.
+
+Features such as severe-weather alerts, saved locations, maps, historical
+weather, and automatic location detection should be treated as future scope
+unless specifically selected for the initial release.
+
 ## Typical request flow
 
 1. The user asks a weather question and names a location.
@@ -110,6 +128,26 @@ temperature, condition description, precipitation information, and units.
 Only fields supported by the actual provider should be returned; missing values
 should not be presented as known facts.
 
+## Setup and deployment considerations
+
+Exact commands cannot be documented until the language, frameworks, and
+transport are chosen. A future setup guide should cover these steps:
+
+1. Install the selected runtime and project dependencies.
+2. Obtain credentials for the chosen weather provider, if required.
+3. Configure credentials through environment variables or a secret manager;
+   never place real keys in source files or commit them to the repository.
+4. Start the weather MCP server and make its configured transport available to
+   the agent client.
+5. Configure the agent to connect to the server and verify a weather lookup.
+
+For deployment, the agent and MCP server must be able to communicate using the
+selected transport, and the server must be able to reach the weather provider.
+The deployment should provide a secure place for provider credentials, useful
+health and error reporting, and logs that do not expose secrets. Hosting
+platform, transport, environment-variable names, and deployment commands remain
+open decisions.
+
 ## Important quality requirements
 
 - **Accuracy:** responses should reflect provider data and its time period.
@@ -135,14 +173,16 @@ should not be presented as known facts.
 
 ## Current status and next steps
 
-This repository is currently empty, so no working agent, MCP server, provider
-integration, tests, or deployment configuration can be confirmed. To turn this
-project description into an implementation:
+This repository currently has no application source code, so no working agent,
+MCP server, provider integration, tests, or deployment configuration can be
+confirmed. The stack and provider are also undecided. To turn this project
+description into an implementation:
 
 1. Choose the agent framework and the MCP server language/runtime.
 2. Select a weather data provider and review its API terms and limits.
 3. Define the MCP tool schema and error behavior.
-4. Implement the server-side provider integration and agent tool connection.
-5. Add tests for successful lookups, ambiguous locations, and failures.
-6. Document local setup, required environment variables, and how to run both
-   components.
+4. Confirm which recommended MVP features are in scope.
+5. Implement the server-side provider integration and agent tool connection.
+6. Add tests for successful lookups, ambiguous locations, and failures.
+7. Document local setup, required environment variables, and how to run and
+   deploy both components.
