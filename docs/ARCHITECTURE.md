@@ -1,6 +1,6 @@
 # Project 001 Architecture
 
-## Current and planned components
+## Deployed and implemented components
 
 ```mermaid
 flowchart LR
@@ -14,16 +14,19 @@ flowchart LR
         W -->|Chat and settings| V
     end
 
-    subgraph planned["Weather integration — not deployed"]
-        A[AI Agent]
-        C[MCP Client]
-        M["FastMCP Server<br/>port 8001 · internal"]
+    subgraph deployed_api["Deployed and validated weather service"]
         F["FastAPI Weather Service<br/>port 9001 · internal"]
         X["Open-Meteo<br/>Geocoding + current weather"]
-        A --> C
-        C -->|Streamable HTTP| M
-        M -->|GET /weather?location=...| F
         F -->|HTTPS| X
+    end
+
+    subgraph local["Implemented and tested locally — not deployed"]
+        A["Open WebUI MCP connection<br/>not configured"]
+        C["MCP tool caller<br/>not configured"]
+        L["FastMCP server code<br/>Streamable HTTP"]
+        A -.-> C
+        C -.->|Streamable HTTP| L
+        L -.->|GET /weather?location=...| F
     end
 
     W -.->|Future weather request| A
@@ -33,8 +36,8 @@ flowchart LR
 
 The SVG and PNG exports are in the
 [Project 001 diagram folder](../projects/project-001-weather-agent/docs/diagrams/).
-The diagram distinguishes the deployed local-chat baseline from the planned
-weather path.
+FastAPI is deployed and validated; MCP code is implemented and tested locally,
+but the MCP service and Open WebUI connection remain undeployed.
 
 ## Deployed request flow
 
@@ -48,19 +51,18 @@ Open-WebUI-to-Ollama connectivity and English/Greek chat tests passed. New
 sign-ups and API-key creation are disabled after the administrator was created
 manually.
 
-## Planned weather request flow
+## Weather request flow
 
-1. The AI Agent will select the single MCP tool
-   `get_weather(location: str)`.
+1. The eventual agent will select the single MCP tool
+   `get_weather(location: str)`. This connection is not configured yet.
 2. The MCP Client will call FastMCP using Streamable HTTP on internal port
-   `8001`.
-3. FastMCP will call `GET /weather?location=...` on the FastAPI service at
-   internal port `9001`.
-4. FastAPI will resolve the location with Open-Meteo Geocoding, request current
-   conditions, and return the result through the agent.
-
-FastAPI, FastMCP, the MCP Client configuration, and live Open-Meteo requests
-are not implemented or deployed yet.
+   `8001`. The server code passed in-process and HTTP transport tests against
+   mocked FastAPI responses; its container is not deployed.
+3. FastMCP will call `GET /weather?location=...` on the deployed FastAPI
+   service at internal port `9001`.
+4. FastAPI resolves the location with Open-Meteo Geocoding, requests current
+   conditions, and returns validated JSON. Live Athens/London checks and
+   location error cases passed.
 
 ## Ports and trust boundaries
 
@@ -68,8 +70,8 @@ are not implemented or deployed yet.
 |---|---:|---|
 | Project 001 Open WebUI | 3001 | Deployed; management interface only |
 | Shared Ollama | 11434 | Deployed; restricted management connectivity |
-| Project 001 FastMCP | 8001 | Planned; internal only |
-| Project 001 FastAPI | 9001 | Planned; internal only |
+| Project 001 FastMCP | 8001 | Implemented and locally tested; deployment pending; internal only |
+| Project 001 FastAPI | 9001 | Deployed and validated; internal only, no host port |
 
 Do not publish the MCP, FastAPI, or Ollama ports to the public internet. Keep
 actual addresses, firewall configuration, and host-specific details out of

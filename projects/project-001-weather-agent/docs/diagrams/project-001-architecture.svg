@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title description">
-  <title id="title">Project 001 deployed and planned architecture</title>
-  <desc id="description">The deployed baseline connects a student browser to authenticated Open WebUI, shared Ollama with qwen3:4b, and a dedicated persistent volume. A dashed lower flow shows the planned AI Agent, MCP Client, FastMCP, FastAPI, and Open-Meteo weather integration.</desc>
+  <title id="title">Project 001 deployed and locally tested architecture</title>
+  <desc id="description">The deployed baseline includes authenticated Open WebUI, shared Ollama with qwen3:4b, a persistent volume, and the internal FastAPI weather service. FastMCP has passed local protocol tests but is not deployed; the Open WebUI MCP connection is not configured.</desc>
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
       <path d="M0 0 L10 5 L0 10 Z" fill="#51627a"/>
@@ -28,7 +28,7 @@
   </defs>
   <rect width="1600" height="900" fill="#f5f7fb"/>
   <text class="title" x="60" y="62">PROJECT 001 · MCP WEATHER AGENT</text>
-  <text class="subtitle" x="60" y="98">Validated local chat today; weather-tool integration is the next phase</text>
+  <text class="subtitle" x="60" y="98">Open WebUI and weather API deployed; FastMCP locally tested, not deployed</text>
 
   <rect x="60" y="145" width="1480" height="355" rx="22" fill="#ffffff" stroke="#73b9a6" stroke-width="2"/>
   <text class="group-label" x="86" y="180">DEPLOYED AND VALIDATED</text>
@@ -65,32 +65,33 @@
   <text class="edge-label" x="860" y="427">Saved chats and settings</text>
 
   <rect x="60" y="545" width="1480" height="295" rx="22" fill="#fbf9ff" stroke="#b4a5cf" stroke-width="2" stroke-dasharray="9 7"/>
-  <text class="future-label" x="86" y="580">PLANNED WEATHER INTEGRATION · NOT DEPLOYED</text>
+  <text class="future-label" x="86" y="580">WEATHER PATH · FASTAPI DEPLOYED · MCP CONNECTION PENDING</text>
 
   <g>
     <rect x="90" y="645" width="190" height="110" rx="16" fill="#f1ecff" stroke="#a795df" stroke-width="2" stroke-dasharray="6 5"/>
     <text class="card-title" x="185" y="687">AI Agent</text>
-    <text class="card-detail" x="185" y="716">Selects one weather tool</text>
+    <text class="card-detail" x="185" y="716">Not configured in Open WebUI</text>
   </g>
   <g>
     <rect x="360" y="645" width="200" height="110" rx="16" fill="#f1ecff" stroke="#a795df" stroke-width="2" stroke-dasharray="6 5"/>
     <text class="card-title" x="460" y="687">MCP Client</text>
-    <text class="card-detail" x="460" y="716">Calls the tool</text>
+    <text class="card-detail" x="460" y="716">Future host connector</text>
   </g>
   <g>
     <rect x="640" y="645" width="220" height="110" rx="16" fill="#e6f6f1" stroke="#73b9a6" stroke-width="2" stroke-dasharray="6 5"/>
     <text class="card-title" x="750" y="687">FastMCP</text>
-    <text class="card-detail" x="750" y="716">Port 8001 · internal</text>
+    <text class="card-detail" x="750" y="712">4.2.9 · port 8001 internal</text>
+    <text class="card-detail" x="750" y="734">Local protocol tests passed</text>
   </g>
   <g>
-    <rect x="940" y="645" width="220" height="110" rx="16" fill="#e6f6f1" stroke="#73b9a6" stroke-width="2" stroke-dasharray="6 5"/>
+    <rect x="940" y="645" width="220" height="110" rx="16" fill="#e6f6f1" stroke="#55a68f" stroke-width="2"/>
     <text class="card-title" x="1050" y="687">FastAPI</text>
-    <text class="card-detail" x="1050" y="716">Port 9001 · internal</text>
+    <text class="card-detail" x="1050" y="716">Deployed · internal 9001</text>
   </g>
   <g>
-    <rect x="1240" y="645" width="240" height="110" rx="16" fill="#fff3df" stroke="#e1b45e" stroke-width="2" stroke-dasharray="6 5"/>
+    <rect x="1240" y="645" width="240" height="110" rx="16" fill="#fff3df" stroke="#e1b45e" stroke-width="2"/>
     <text class="card-title" x="1360" y="687">Open-Meteo</text>
-    <text class="card-detail" x="1360" y="716">Geocoding + current weather</text>
+    <text class="card-detail" x="1360" y="716">Live API checks passed</text>
   </g>
 
   <path class="future-flow" d="M610 375 V610 H185 V637"/>
@@ -101,8 +102,8 @@
   <text class="future-edge-label" x="596" y="680">Streamable HTTP</text>
   <path class="future-flow" d="M860 700 H932"/>
   <text class="future-edge-label" x="896" y="680">GET /weather</text>
-  <path class="future-flow" d="M1160 700 H1232"/>
+  <path class="flow" d="M1160 700 H1232"/>
   <text class="future-edge-label" x="1196" y="680">HTTPS API</text>
-  <path class="response" d="M1360 755 V820 H185 V763"/>
-  <text x="770" y="798" fill="#18856b" font-size="14" font-weight="600" text-anchor="middle">get_weather(location: str) result returns through the agent to the student</text>
+  <path class="future-flow" d="M1360 755 V820 H185 V763"/>
+  <text x="770" y="798" fill="#6b5b87" font-size="14" font-weight="600" text-anchor="middle">Future MCP result path — FastMCP deployment and host configuration remain pending</text>
 </svg>

@@ -3,8 +3,9 @@
 ## Mission
 
 Teach AI engineering fundamentals through small, independently understandable
-projects. Project 001 now has a deployed Open WebUI and shared Ollama baseline.
-Its weather API and MCP integration remain future work.
+projects. Project 001 has deployed Open WebUI, shared Ollama and FastAPI
+weather services. Its FastMCP server is implemented and tested locally; MCP
+deployment and host configuration remain future work.
 
 ## Validated platform
 
@@ -17,7 +18,8 @@ Its weather API and MCP integration remain future work.
 | Local model | `qwen3:4b` | English/Greek and GPU inference; synthetic native tool call passed |
 | Project 001 interface | Open WebUI `v0.14.0-slim` | Healthy; dedicated persistent volume |
 | Authentication | Local accounts | First administrator created manually; sign-ups and API keys disabled |
-| Project 001 MCP | Python FastMCP over Streamable HTTP | Approved design; not implemented |
+| Project 001 weather API | FastAPI | Deployed and healthy on the internal network; live Athens/London checks passed |
+| Project 001 MCP | FastMCP `4.2.9`, MCP SDK `2.3.0`, Streamable HTTP | Implemented and locally tested with mocked API responses; not deployed |
 
 Memory remediation is complete; post-remediation checks detected no new OOM
 events. No personal hardware or infrastructure inventory is part of this
@@ -25,10 +27,11 @@ blueprint.
 
 ## Project 001
 
-The deployed baseline connects Open WebUI to shared local Ollama. The planned
-weather path will expose exactly one MCP tool,
-`get_weather(location: str)`, and use a small FastAPI service with the
-Open-Meteo Geocoding and Weather APIs.
+The deployed baseline connects Open WebUI to shared local Ollama and includes
+an internal FastAPI service using the Open-Meteo Geocoding and Weather APIs.
+The local FastMCP implementation exposes exactly one tool,
+`get_weather(location: str)`. The MCP container and Open WebUI connector are
+not deployed or configured.
 
 Do not add RAG, databases for business data, multi-agent orchestration, or
 unnecessary frameworks. The Open WebUI persistent volume is application state,
@@ -41,5 +44,5 @@ not a project data platform.
 - Keep FastMCP and FastAPI internal when implemented.
 - Store no credentials, personal infrastructure details, or raw diagnostic
   outputs in this public repository.
-- See the [roadmap](IMPLEMENTATION-ROADMAP.md) before beginning the weather
-  integration.
+- See the [roadmap](IMPLEMENTATION-ROADMAP.md) before deploying FastMCP or
+  configuring Open WebUI's MCP connector.

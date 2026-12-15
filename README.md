@@ -2,8 +2,9 @@
 
 A classroom-friendly environment for learning AI engineering through small,
 independent projects. Project 001 is a local weather-agent project. Its
-Open WebUI and shared Ollama baseline are deployed; the weather API and MCP
-integration remain to be implemented.
+Open WebUI, shared Ollama, and FastAPI weather service are deployed and
+validated. The FastMCP server is implemented and protocol-tested locally; its
+container deployment and Open WebUI connection remain pending.
 
 ## Validated platform baseline
 
@@ -16,20 +17,24 @@ integration remain to be implemented.
 | Local model | `qwen3:4b` | English and Greek inference, GPU inference, and a synthetic native tool call passed |
 | Open WebUI | `v0.14.0-slim` | Deployed and healthy; persistent volume verified |
 | Open WebUI access | Local authentication | Administrator created manually; sign-ups and API-key creation disabled |
+| FastAPI Weather API | FastAPI `0.168.1` | Deployed and healthy; Athens/London and error handling validated |
+| FastMCP Weather Server | FastMCP `4.2.9`, MCP SDK `2.3.0` | Implemented; in-process and Streamable HTTP tests passed with a mocked REST backend; not deployed |
 
 Memory remediation was completed. Post-remediation checks detected no new
 out-of-memory (OOM) events. No personal hardware inventory, addresses, or
 host-specific configuration is published here.
 
-The native tool-call test used synthetic data; it did not call a live weather
-service. FastAPI, FastMCP, and the weather tool are not implemented yet.
+The native model tool-call test used synthetic data. The deployed FastAPI
+service has separately returned live Open-Meteo data for Athens and London.
+FastMCP protocol tests used isolated mocked REST responses; the MCP container
+and Open WebUI connector have not been deployed or configured.
 
 ## Project 001 — MCP Weather Agent
 
-The planned weather agent has exactly one MCP tool:
-`get_weather(location: str)`. The deployed baseline currently provides browser
-chat through Open WebUI and local inference through Ollama. The remaining
-weather request path is shown as planned in the
+The MCP server exposes exactly one tool:
+`get_weather(location: str)`. The deployed baseline provides browser chat
+through Open WebUI, local inference through Ollama, and the internal FastAPI
+weather service. The remaining weather request path is shown as planned in the
 [architecture](docs/ARCHITECTURE.md).
 
 ## Student learning path
@@ -39,6 +44,8 @@ weather request path is shown as planned in the
 3. [Ollama and the local model](projects/project-001-weather-agent/docs/student-guide/03-ollama-local-llm-setup.md)
 4. [Open WebUI setup](projects/project-001-weather-agent/docs/student-guide/04-open-webui-setup.md)
 5. [Troubleshooting and validation](projects/project-001-weather-agent/docs/student-guide/05-troubleshooting-and-validation.md)
+6. [FastAPI weather development](projects/project-001-weather-agent/docs/student-guide/06-fastapi-weather-development.md)
+7. [FastMCP server development](projects/project-001-weather-agent/docs/student-guide/07-fastmcp-server-development.md)
 
 ## Repository guide
 
