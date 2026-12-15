@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="760" viewBox="0 0 1600 760" role="img" aria-labelledby="title description">
+  <title id="title">Project 001 MCP Weather Agent Architecture</title>
+  <desc id="description">A user request flows through Open WebUI, an AI agent, MCP client, FastMCP server, FastAPI weather service, and Open-Meteo. The agent uses shared Ollama for inference.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#51627a"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#18856b"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; }
+      .title { fill: #14213d; font-size: 32px; font-weight: 700; }
+      .subtitle { fill: #5a6880; font-size: 18px; }
+      .group-label { fill: #48617e; font-size: 15px; font-weight: 700; letter-spacing: 1px; }
+      .card-title { fill: #14213d; font-size: 18px; font-weight: 700; text-anchor: middle; }
+      .card-detail { fill: #53627a; font-size: 14px; text-anchor: middle; }
+      .edge-label { fill: #53627a; font-size: 12px; font-weight: 600; text-anchor: middle; }
+      .flow { fill: none; stroke: #51627a; stroke-width: 2.5; marker-end: url(#arrow); }
+      .return { fill: none; stroke: #18856b; stroke-width: 2.5; marker-end: url(#arrow-green); }
+    </style>
+  </defs>
+  <rect width="1600" height="760" fill="#f5f7fb"/>
+  <text class="title" x="48" y="66">PROJECT 001 · MCP WEATHER AGENT</text>
+  <text class="subtitle" x="48" y="101">A simple, modular request path for current weather</text>
+
+  <rect x="232" y="218" width="1094" height="238" rx="22" fill="#ffffff" stroke="#b9c9dc" stroke-width="2" stroke-dasharray="8 7"/>
+  <text class="group-label" x="256" y="246">PROJECT 001 SERVICES</text>
+
+  <g>
+    <rect x="40" y="286" width="160" height="138" rx="16" fill="#eaf2ff" stroke="#83a9e5" stroke-width="2"/>
+    <text class="card-title" x="120" y="342">User</text>
+    <text class="card-detail" x="120" y="370">Weather question</text>
+  </g>
+  <g>
+    <rect x="250" y="286" width="180" height="138" rx="16" fill="#eaf2ff" stroke="#83a9e5" stroke-width="2"/>
+    <text class="card-title" x="340" y="342">Open WebUI</text>
+    <text class="card-detail" x="340" y="370">Port 3001</text>
+  </g>
+  <g>
+    <rect x="475" y="286" width="170" height="138" rx="16" fill="#f1ecff" stroke="#a795df" stroke-width="2"/>
+    <text class="card-title" x="560" y="342">AI Agent</text>
+    <text class="card-detail" x="560" y="370">Selects weather tool</text>
+  </g>
+  <g>
+    <rect x="690" y="286" width="170" height="138" rx="16" fill="#f1ecff" stroke="#a795df" stroke-width="2"/>
+    <text class="card-title" x="775" y="342">MCP Client</text>
+    <text class="card-detail" x="775" y="370">Calls the tool</text>
+  </g>
+  <g>
+    <rect x="905" y="286" width="180" height="138" rx="16" fill="#e6f6f1" stroke="#73b9a6" stroke-width="2"/>
+    <text class="card-title" x="995" y="342">FastMCP</text>
+    <text class="card-detail" x="995" y="370">Port 8001 · internal</text>
+  </g>
+  <g>
+    <rect x="1130" y="286" width="180" height="138" rx="16" fill="#e6f6f1" stroke="#73b9a6" stroke-width="2"/>
+    <text class="card-title" x="1220" y="342">FastAPI</text>
+    <text class="card-detail" x="1220" y="370">Port 9001 · internal</text>
+  </g>
+  <g>
+    <rect x="1355" y="286" width="205" height="138" rx="16" fill="#fff3df" stroke="#e1b45e" stroke-width="2"/>
+    <text class="card-title" x="1457" y="342">Open-Meteo</text>
+    <text class="card-detail" x="1457" y="370">Geocoding + weather</text>
+  </g>
+
+  <path class="flow" d="M200 355 H242"/>
+  <text class="edge-label" x="221" y="272">question</text>
+  <path class="flow" d="M430 355 H467"/>
+  <text class="edge-label" x="448" y="272">prompt</text>
+  <path class="flow" d="M645 355 H682"/>
+  <text class="edge-label" x="663" y="272">tool</text>
+  <path class="flow" d="M860 355 H897"/>
+  <text class="edge-label" x="878" y="272">MCP</text>
+  <path class="flow" d="M1085 355 H1122"/>
+  <text class="edge-label" x="1103" y="272">HTTP</text>
+  <path class="flow" d="M1310 355 H1347"/>
+  <text class="edge-label" x="1328" y="272">API</text>
+
+  <path class="return" d="M1457 424 V482 H120 V432"/>
+  <text x="788" y="474" fill="#18856b" font-size="14" font-weight="600" text-anchor="middle">Weather response returns to the user</text>
+
+  <rect x="650" y="570" width="290" height="104" rx="16" fill="#e9eef5" stroke="#8fa0b5" stroke-width="2"/>
+  <text class="card-title" x="795" y="614">Shared Ollama</text>
+  <text class="card-detail" x="795" y="642">Port 11434 · LLM inference</text>
+  <path d="M795 570 V535 H560 V432" fill="none" stroke="#8065bf" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
+  <text x="676" y="526" fill="#6b55a6" font-size="13" font-weight="600">LLM request</text>
+</svg>

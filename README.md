@@ -1,48 +1,65 @@
-# Weather Agent with MCP
+# Personal AI Lab
 
-This project is intended to let you ask a conversational agent about the
-weather in a location. The agent uses a weather tool provided by an MCP
-(Model Context Protocol) server to retrieve weather information and explain it
-in a natural-language answer.
+A classroom-friendly environment for learning AI engineering through small,
+independent projects. Project 001 is a weather assistant using Open WebUI,
+Ollama, MCP, FastAPI, and Open-Meteo.
 
-## How it is intended to work
+## Project 001 — MCP Weather Agent
 
-1. You ask a question, such as "What's the weather in Athens?"
-2. The agent identifies the location and the weather information you want.
-3. The agent calls the weather tool exposed by the MCP server.
-4. The MCP server retrieves data from a weather provider and returns it to the
-   agent.
-5. The agent summarizes the result, including units and time context when
-   available.
+The planned agent retrieves current conditions for a supported location. Its
+only MCP tool is `get_weather(location: str)`.
 
-The agent handles conversation; the MCP server provides the weather capability;
-and a weather provider supplies the data.
+The request path is:
 
-## Project status
+**User → Open WebUI → AI Agent → MCP Client → FastMCP → FastAPI → Open-Meteo**
 
-This repository currently contains project documentation only. The agent, MCP
-server, weather-provider integration, and runnable setup have not been
-implemented yet. The programming language, frameworks, provider, and deployment
-platform are still to be selected.
+See the [architecture](docs/ARCHITECTURE.md) and
+[Project 001 guide](projects/project-001-weather-agent/README.md).
 
-## Planned first version
+## Verified software baseline
 
-The suggested initial scope is:
+| Component | Verified version | Result |
+|---|---|---|
+| Ubuntu Server | 26.04.1 LTS | Installed and validated |
+| Docker Engine | 29.10.2 | Service enabled; `hello-world` passed |
+| Docker Compose | 5.8.1 | Version check passed |
+| Ollama | 0.40.22 | CLI and local REST API passed |
+| Local model | `qwen3:4b` | Downloaded; English and Greek inference, GPU inference, and native tool-call test passed |
 
-- Look up current conditions for a named location.
-- Provide a short forecast if the selected provider supports it.
-- Clarify ambiguous locations and report unavailable data honestly.
-- Present measurements with units and relevant time context.
+The tool-call test used a local synthetic function; it did not query live
+weather. Open WebUI, FastMCP, FastAPI, and the weather-agent implementation
+remain pending.
 
-These are proposed features, not features available in the repository today.
+## Repository layout
 
-## Next steps
+```text
+.
+├── PROJECT_ANALYSIS.md
+├── docs/
+│   ├── ARCHITECTURE.md
+│   ├── DOCKER-SETUP.md
+│   ├── IMPLEMENTATION-ROADMAP.md
+│   ├── MASTER-BLUEPRINT.md
+│   ├── PORT-REGISTRY.md
+│   ├── DECISION-LOG.md
+│   ├── SECURITY-BASELINE.md
+│   └── VALIDATION-CHECKLIST.md
+└── projects/
+    └── project-001-weather-agent/
+        ├── README.md
+        └── docs/diagrams/
+            ├── project-001-architecture.svg
+            └── project-001-architecture.png
+```
 
-1. Choose the agent and MCP server technology.
-2. Select a weather data provider and review its access requirements.
-3. Define the weather tool's inputs, outputs, and error handling.
-4. Implement and test the agent-to-server integration.
-5. Add setup and deployment instructions once the technology choices are made.
+## Guides
 
-See [PROJECT_ANALYSIS.md](PROJECT_ANALYSIS.md) for the architecture, component
-responsibilities, requirements, and validation scenarios in more detail.
+- [Master blueprint](docs/MASTER-BLUEPRINT.md)
+- [Project analysis](PROJECT_ANALYSIS.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Docker setup](docs/DOCKER-SETUP.md)
+- [Implementation roadmap](docs/IMPLEMENTATION-ROADMAP.md)
+- [Port registry](docs/PORT-REGISTRY.md)
+- [Decision log](docs/DECISION-LOG.md)
+- [Security baseline](docs/SECURITY-BASELINE.md)
+- [Validation checklist](docs/VALIDATION-CHECKLIST.md)
